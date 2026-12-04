@@ -1,0 +1,23 @@
+// ---------------------------------------------------------------
+// CIRMS theme: green palette
+// Loaded BEFORE Bootstrap, so these override Bootstrap's defaults.
+// ---------------------------------------------------------------
+
+// Brand colors
+$primary:   #1B5E3B; // Dark green: navigation, main buttons, headings
+$secondary: #2E7D4F; // Medium green: secondary buttons, links
+$success:   #2E7D4F; // Resolved, success messages
+$info:      #1F6F8B; // Under review, notices
+$warning:   #F59F00; // On hold, overdue soon
+$danger:    #C92A2A; // Rejected, overdue, errors
+$light:     #E6F4EA; // Light green: subtle backgrounds, highlights
+$dark:      #1F2933; // Charcoal
+
+// Body
+$body-bg:    #F6F8F7;
+$body-color: #1F2933;
+
+// Typography
+$font-family-sans-serif: 'Nunito', sans-serif;
+$font-size-base: 1rem;
+$line-height-base: 1.6;
