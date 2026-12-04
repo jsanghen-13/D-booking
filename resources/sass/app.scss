@@ -6,3 +6,9 @@
 
 // Bootstrap
 @import 'bootstrap/scss/bootstrap';
+
+// CIRMS reusable components
+@import 'components';
+
+// CIRMS sign-in screens
+@import 'auth';

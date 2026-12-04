@@ -1,0 +1,37 @@
+// Reusable UI components for CIRMS.
+// Loaded after Bootstrap, so $primary and $secondary are available.
+
+// Main call-to-action button. Use on ONE primary action per screen.
+// Usage: <button class="btn btn-gradient">Submit report</button>
+// Main call-to-action button. Use on ONE primary action per screen.
+// Mesh-style gradient: dark green base with soft glows in two corners.
+// Usage: <button class="btn btn-gradient">Submit report</button>
+.btn-gradient {
+    color: #fff;
+    border: 0;
+    background-color: #145A24; // fallback if gradients are unsupported
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-image:
+        // lime glow, top-right corner
+        radial-gradient(ellipse 45% 130% at 100% 0%, rgba(109, 184, 0, 0.45) 0%, rgba(109, 184, 0, 0) 70%),
+        // light green glow, bottom-left corner
+        radial-gradient(ellipse 40% 130% at 0% 100%, rgba(78, 154, 18, 0.5) 0%, rgba(78, 154, 18, 0) 70%),
+        // dark pocket in the middle, keeps the text area dark
+        radial-gradient(ellipse 50% 110% at 40% 60%, rgba(6, 77, 16, 0.85) 0%, rgba(6, 77, 16, 0) 75%),
+        // base blend
+        linear-gradient(120deg, #2E7D32 0%, #145A24 55%, #0F3D22 100%);
+
+    &:hover,
+    &:focus,
+    &:active {
+        color: #fff;
+        filter: brightness(0.92); // darker on hover keeps white text readable
+    }
+
+    &:disabled,
+    &.disabled {
+        color: #fff;
+        opacity: 0.65;
+    }
+}

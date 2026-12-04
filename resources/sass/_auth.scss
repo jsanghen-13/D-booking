@@ -1,0 +1,61 @@
+// Sign-in screens: login, register, password reset.
+// Loaded after Bootstrap, so $primary, $secondary and the mixins are available.
+
+.auth-body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+}
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+}
+
+.auth-brand {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.auth-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin: 0;
+}
+
+.auth-tagline {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+    opacity: 0.95;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 26rem;
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.18);
+
+    // Large touch targets for phones. 1rem text also stops iPhones zooming in on focus.
+    .form-control {
+        min-height: 3rem;
+        font-size: 1rem;
+    }
+
+    .btn {
+        min-height: 3rem;
+        font-weight: 600;
+    }
+}
+
+@include media-breakpoint-up(sm) {
+    .auth-card {
+        padding: 2rem;
+    }
+}
