@@ -1,0 +1,82 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class Report extends Model
+{
+    /**
+     * Only what the REPORTER supplies on the form may be mass-assigned.
+     * tracking_number, reporter_id, status, due_at, resolved_at and closed_at are
+     * set by the server in code, so no form field can ever overwrite them.
+     */
+    protected $fillable = [
+        'category_id',
+        'location_id',
+        'title',
+        'description',
+        'priority',
+        'is_anonymous',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_anonymous' => 'boolean',
+            'due_at'       => 'datetime',
+            'resolved_at'  => 'datetime',
+            'closed_at'    => 'datetime',
+        ];
+    }
+
+    public function reporter(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'reporter_id');
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function location(): BelongsTo
+    {
+        return $this->belongsTo(Location::class);
+    }
+
+    public function attachments(): HasMany
+    {
+        return $this->hasMany(ReportAttachment::class);
+    }
+
+    /** Every assignment ever made, including past ones. */
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(Assignment::class);
+    }
+
+    /** The staff member currently responsible (is_current = true). */
+    public function currentAssignment(): HasOne
+    {
+        return $this->hasOne(Assignment::class)->where('is_current', true);
+    }
+
+    public function statusHistories(): HasMany
+    {
+        return $this->hasMany(StatusHistory::class);
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function feedback(): HasMany
+    {
+        return $this->hasMany(Feedback::class);
+    }
+}
