@@ -19,5 +19,5 @@ $bootstrap-icons-font-dir: '../../node_modules/bootstrap-icons/font/fonts';
 // CIRMS sign-in screens
 @import 'auth';
 
-// CIRMS reporter app shell
-@import 'reporter';
+// CIRMS app shell (sidebar + header)
+@import 'shell';

@@ -1,0 +1,324 @@
+// Shared app shell: sidebar + header, for all three roles.
+// Mobile-first: the base styles are the PHONE layout (sidebar = drawer);
+// the lg media query upgrades it to the DESKTOP layout (fixed sidebar).
+// Loaded after Bootstrap, so $primary, $secondary, $light, $danger, $warning,
+// $dark, $body-bg and media-breakpoint-up() are available.
+
+$sidebar-width: 16.5rem;
+$header-height: 4rem;
+$muted: #5F6B66; // 5.55:1 on white
+
+.shell-body {
+    min-height: 100vh;
+    background: $body-bg;
+}
+
+.shell {
+    min-height: 100vh;
+}
+
+@include media-breakpoint-up(lg) {
+    .shell {
+        display: grid;
+        grid-template-columns: $sidebar-width minmax(0, 1fr);
+    }
+}
+
+// ---- Sidebar --------------------------------------------------------------
+.shell-sidebar {
+    --bs-offcanvas-width: 18rem;
+    --bs-offcanvas-bg: #fff;
+
+    .offcanvas-header {
+        padding: 1rem 1rem 0.5rem;
+    }
+
+    .offcanvas-body {
+        padding: 0;
+    }
+}
+
+.shell-panel {
+    width: 100%;
+    padding: 0.5rem 0.75rem 1rem;
+}
+
+@include media-breakpoint-up(lg) {
+    .shell-sidebar {
+        .offcanvas-header {
+            display: none; // the desktop brand lives inside the panel
+        }
+
+        .offcanvas-body {
+            overflow: visible;
+        }
+    }
+
+    .shell-panel {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        padding: 1rem 0.75rem;
+        background: #fff;
+        border-right: 1px solid rgba(0, 0, 0, 0.08);
+    }
+}
+
+.shell-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0 0.35rem;
+    color: $dark;
+    text-decoration: none;
+
+    &:hover {
+        color: $dark;
+    }
+}
+
+.shell-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.7rem;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    background-color: $primary;
+    background-image: linear-gradient(135deg, $primary 0%, $secondary 100%);
+}
+
+.shell-brand-name {
+    display: block;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+}
+
+.shell-brand-role {
+    display: block;
+    font-size: 0.78rem;
+    color: $muted;
+}
+
+.shell-section {
+    margin: 1.1rem 0.85rem 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $muted;
+}
+
+.shell-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem; // comfortable touch target
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.7rem;
+    color: $dark;
+    font-weight: 600;
+    text-decoration: none;
+
+    .bi {
+        font-size: 1.15rem;
+        color: $muted;
+    }
+
+    &:hover {
+        color: $dark;
+        background: rgba(0, 0, 0, 0.04);
+    }
+
+    &.is-active {
+        color: $primary; // 6.82:1 on the light green
+        background: $light;
+
+        .bi {
+            color: $primary;
+        }
+    }
+}
+
+.shell-count {
+    min-width: 1.4rem;
+    height: 1.4rem;
+    margin-left: auto;
+    padding: 0 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: $warning;
+    color: $dark; // 6.92:1 on amber
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+// ---- Main area & header ---------------------------------------------------
+.shell-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.shell-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020; // below the drawer (1045) and its backdrop (1040)
+    padding-top: env(safe-area-inset-top);
+    background: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.shell-header-inner {
+    height: $header-height;
+    padding: 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.shell-heading {
+    min-width: 0;
+}
+
+.shell-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.shell-subtitle {
+    margin: 0;
+    font-size: 0.85rem;
+    color: $muted;
+}
+
+.shell-icon-btn {
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 0.7rem;
+    background: transparent;
+    color: $dark;
+    font-size: 1.35rem;
+    text-decoration: none;
+
+    &:hover {
+        color: $dark;
+        background: rgba(0, 0, 0, 0.05);
+    }
+}
+
+.shell-dot {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.7rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: $danger;
+    border: 2px solid #fff;
+}
+
+.shell-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 800;
+    background-color: $primary;
+    background-image: linear-gradient(135deg, $primary 0%, $secondary 100%);
+
+    &.dropdown-toggle::after {
+        display: none; // hide the little caret
+    }
+
+    &:hover,
+    &:focus {
+        color: #fff;
+        filter: brightness(0.92);
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .shell-header-inner {
+        padding: 0 1.5rem;
+        gap: 1rem;
+    }
+
+    .shell-title {
+        font-size: 1.4rem;
+    }
+}
+
+// ---- Content --------------------------------------------------------------
+.shell-content {
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 5.5rem; // extra bottom space so the floating + never hides content
+}
+
+@include media-breakpoint-up(lg) {
+    .shell-content {
+        padding: 1.5rem 1.5rem 2rem;
+    }
+}
+
+// Softer, rounder cards than Bootstrap's default.
+.card {
+    --bs-card-border-color: rgba(0, 0, 0, 0.08);
+    --bs-card-border-radius: 0.9rem;
+    --bs-card-inner-border-radius: calc(0.9rem - 1px);
+    box-shadow: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.04);
+}
+
+// A highlighted stat card, like the "Total Balance" card in the reference.
+.stat-card-hero {
+    color: #fff;
+    border: 0;
+    background-color: $primary;
+    background-image: linear-gradient(135deg, $primary 0%, $secondary 100%);
+}
+
+// ---- Floating "New Report" button (phones and tablets) --------------------
+.shell-fab {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 1030;
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.6rem;
+    text-decoration: none;
+    background-color: $primary;
+    background-image: linear-gradient(135deg, $primary 0%, $secondary 100%);
+    box-shadow: 0 0.35rem 0.9rem rgba(27, 94, 59, 0.4);
+
+    &:hover {
+        color: #fff;
+        filter: brightness(0.92);
+    }
+}
