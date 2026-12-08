@@ -9,13 +9,13 @@
         'reporter' => [
             ['heading' => null, 'items' => [
                 ['key' => 'dashboard', 'label' => 'Dashboard',  'icon' => 'bi-grid',       'href' => '#'],
-                ['key' => 'reports',   'label' => 'My Reports', 'icon' => 'bi-list-check', 'href' => '#'],
+                ['key' => 'reports',   'label' => 'My Reports', 'icon' => 'bi-list-check', 'href' => route('reporter.reports.index')],
                 ['key' => 'profile',   'label' => 'Profile',    'icon' => 'bi-person',     'href' => '#'],
             ]],
         ],
         'staff' => [
             ['heading' => null, 'items' => [
-                ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'bi-grid',            'href' => '#'],
+                ['key' => 'dashboard', 'label' => 'Dashboard',  'icon' => 'bi-grid',       'href' => route('reporter.dashboard')],
                 ['key' => 'tasks',     'label' => 'My Tasks',  'icon' => 'bi-clipboard-check', 'href' => '#'],
                 ['key' => 'completed', 'label' => 'Completed', 'icon' => 'bi-check2-circle',   'href' => '#'],
                 ['key' => 'profile',   'label' => 'Profile',   'icon' => 'bi-person',          'href' => '#'],

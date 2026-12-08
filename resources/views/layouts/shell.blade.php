@@ -74,7 +74,7 @@
                 <div class="ms-auto d-flex align-items-center gap-2">
                     {{-- PLACEHOLDER link: becomes the real "new report" route in Phase 6 --}}
                     @if ($role === 'reporter')
-                        <a href="#" class="btn btn-gradient d-none d-lg-inline-flex align-items-center gap-2 px-3">
+                        <a href="{{ route('reporter.reports.create') }}" class="btn btn-gradient d-none d-lg-inline-flex align-items-center gap-2 px-3">
                             <i class="bi bi-plus-lg"></i> New Report
                         </a>
                     @endif
@@ -116,7 +116,9 @@
 
 {{-- Floating "New Report" button: phones and tablets only, reporters only --}}
 @if ($role === 'reporter')
-    <a href="#" class="shell-fab d-lg-none" aria-label="New report"><i class="bi bi-plus-lg"></i></a>
+    <a href="{{ route('reporter.reports.create') }}" class="shell-fab d-lg-none" aria-label="New report"><i class="bi bi-plus-lg"></i></a>
 @endif
+
+@stack('scripts')
 </body>
 </html>

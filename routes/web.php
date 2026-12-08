@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\StaffApprovalController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\LocationController;
+use App\Http\Controllers\Reporter\ReportController;
 
 // Guests land on the login page; logged-in users land on their own dashboard.
 Route::redirect('/', '/home');
@@ -38,6 +39,9 @@ Route::get('/home', [HomeController::class, 'index'])
 Route::middleware(['auth', 'account.usable', 'role:reporter', 'verified'])
     ->prefix('reporter')->name('reporter.')->group(function () {
         Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'reporter']))->name('dashboard');
+
+        // Reports: no edit or delete. A submitted report is a record.
+        Route::resource('reports', ReportController::class)->only(['index', 'create', 'store', 'show']);
     });
 
 // Staff are approved by an administrator, so no email verification here.
