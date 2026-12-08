@@ -6,6 +6,8 @@ use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\StaffApprovalController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\UserController;
 
 // Guests land on the login page; logged-in users land on their own dashboard.
 Route::redirect('/', '/home');
@@ -51,4 +53,11 @@ Route::middleware(['auth', 'account.usable', 'role:admin'])
         Route::get('/staff-approvals', [StaffApprovalController::class, 'index'])->name('staff-approvals.index');
         Route::post('/staff-approvals/{user}/approve', [StaffApprovalController::class, 'approve'])->name('staff-approvals.approve');
         Route::post('/staff-approvals/{user}/reject', [StaffApprovalController::class, 'reject'])->name('staff-approvals.reject');
+
+        // Users: list, deactivate / reactivate
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::post('/users/{user}/toggle-active', [UserController::class, 'toggleActive'])->name('users.toggle-active');
+
+        // Categories: no delete (deactivate instead, so old reports keep their category)
+        Route::resource('categories', CategoryController::class)->except(['show', 'destroy']);
     });

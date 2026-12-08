@@ -37,8 +37,8 @@
                 ['key' => 'logs',      'label' => 'Activity Logs',    'icon' => 'bi-journal-text', 'href' => '#'],
             ]],
             ['heading' => 'Setup', 'items' => [
-                ['key' => 'users',      'label' => 'Users',      'icon' => 'bi-people',   'href' => '#'],
-                ['key' => 'categories', 'label' => 'Categories', 'icon' => 'bi-tags',     'href' => '#'],
+                ['key' => 'users',      'label' => 'Users',      'icon' => 'bi-people',   'href' => route('admin.users.index')],
+                ['key' => 'categories', 'label' => 'Categories', 'icon' => 'bi-tags',     'href' => route('admin.categories.index')],
                 ['key' => 'locations',  'label' => 'Locations',  'icon' => 'bi-geo-alt',  'href' => '#'],
                 ['key' => 'settings',   'label' => 'Settings',   'icon' => 'bi-gear',     'href' => '#'],
             ]],

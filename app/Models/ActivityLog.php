@@ -39,4 +39,20 @@ class ActivityLog extends Model
     {
         return $this->morphTo();
     }
+
+    /**
+     * One-line logging: ActivityLog::record('category.created', $category, ['name' => 'Plumbing']);
+     * Uses the logged-in user and the current request's IP address.
+     */
+    public static function record(string $action, ?Model $subject = null, array $properties = []): self
+    {
+        return static::create([
+            'user_id'      => auth()->id(),
+            'action'       => $action,
+            'subject_type' => $subject ? $subject::class : null,
+            'subject_id'   => $subject?->getKey(),
+            'properties'   => $properties ?: null,
+            'ip_address'   => request()->ip(),
+        ]);
+    }
 }
