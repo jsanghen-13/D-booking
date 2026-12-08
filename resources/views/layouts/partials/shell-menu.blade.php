@@ -1,6 +1,10 @@
 @php
     // PLACEHOLDER menus. The "#" links become real routes in Phase 6.
     // 'count' badges are fake numbers until the features exist.
+        // Real count of staff registrations waiting for approval (admins only).
+    $pendingStaff = ($role === 'admin')
+        ? \App\Models\User::role('staff')->where('registration_status', 'pending')->count()
+        : 0;
     $menus = [
         'reporter' => [
             ['heading' => null, 'items' => [
@@ -25,7 +29,7 @@
             ]],
             ['heading' => 'Workflow', 'items' => [
                 ['key' => 'assignments', 'label' => 'Assignments',     'icon' => 'bi-person-lines-fill', 'href' => '#'],
-                ['key' => 'approvals',   'label' => 'Staff Approvals', 'icon' => 'bi-person-check',      'href' => '#', 'count' => 2],
+                ['key' => 'approvals',   'label' => 'Staff Approvals', 'icon' => 'bi-person-check',      'href' => route('admin.staff-approvals.index'), 'count' => $pendingStaff],
             ]],
             ['heading' => 'Insights', 'items' => [
                 ['key' => 'recurring', 'label' => 'Recurring Issues', 'icon' => 'bi-arrow-repeat', 'href' => '#'],

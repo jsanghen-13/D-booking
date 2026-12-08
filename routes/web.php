@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\StaffRegisterController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\StaffApprovalController;
 
 // Guests land on the login page; logged-in users land on their own dashboard.
 Route::redirect('/', '/home');
@@ -45,4 +46,9 @@ Route::middleware(['auth', 'account.usable', 'role:staff'])
 Route::middleware(['auth', 'account.usable', 'role:admin'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'admin']))->name('dashboard');
+
+        // Staff registrations: list, approve, reject
+        Route::get('/staff-approvals', [StaffApprovalController::class, 'index'])->name('staff-approvals.index');
+        Route::post('/staff-approvals/{user}/approve', [StaffApprovalController::class, 'approve'])->name('staff-approvals.approve');
+        Route::post('/staff-approvals/{user}/reject', [StaffApprovalController::class, 'reject'])->name('staff-approvals.reject');
     });
