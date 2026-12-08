@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\StaffApprovalController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\LocationController;
 
 // Guests land on the login page; logged-in users land on their own dashboard.
 Route::redirect('/', '/home');
@@ -60,4 +61,7 @@ Route::middleware(['auth', 'account.usable', 'role:admin'])
 
         // Categories: no delete (deactivate instead, so old reports keep their category)
         Route::resource('categories', CategoryController::class)->except(['show', 'destroy']);
+
+        // Locations: no delete (deactivate instead, so old reports keep their location)
+        Route::resource('locations', LocationController::class)->except(['show', 'destroy']);
     });
