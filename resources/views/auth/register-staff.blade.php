@@ -1,6 +1,7 @@
 @extends('layouts.guest')
 
 @section('content')
+
     <h2 class="h4 fw-bold mb-1">{{ __('Maintenance staff registration') }}</h2>
     <p class="text-muted mb-4">{{ __('An administrator must approve your account before you can sign in to staff features.') }}</p>
 

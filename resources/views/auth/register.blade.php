@@ -1,7 +1,8 @@
 @extends('layouts.guest')
 
 @section('content')
-    <h2 class="h4 fw-bold mb-1">{{ __('Create an account') }}</h2>
+
+    <h2 class="h4 fw-bold mb-1">{{ __('Create a reporter account') }}</h2>
     <p class="text-muted mb-4">{{ __('Use your institutional email or a Gmail address.') }}</p>
 
     <form method="POST" action="{{ route('register') }}">
