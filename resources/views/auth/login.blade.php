@@ -4,6 +4,10 @@
     <h2 class="h4 fw-bold mb-1">{{ __('Sign in') }}</h2>
     <p class="text-muted mb-4">{{ __('Enter your email and password to continue.') }}</p>
 
+    @if (session('status'))
+        <div class="alert alert-success" role="alert">{{ session('status') }}</div>
+    @endif
+
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
@@ -48,6 +52,10 @@
         <p class="text-center mb-0">
             {{ __('New here?') }}
             <a href="{{ route('register') }}" class="fw-semibold">{{ __('Create a reporter account') }}</a>
+        </p>
+        <p class="text-center small text-muted mt-2 mb-0">
+            {{ __('Maintenance staff?') }}
+            <a href="{{ route('staff.register.form') }}">{{ __('Register here') }}</a>
         </p>
     @endif
 @endsection

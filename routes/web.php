@@ -1,18 +1,48 @@
 <?php
 
+use App\Http\Controllers\AccountStatusController;
+use App\Http\Controllers\Auth\StaffRegisterController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login');
+// Guests land on the login page; logged-in users land on their own dashboard.
+Route::redirect('/', '/home');
 
+// Login, reporter registration, password reset and email verification (laravel/ui).
 Auth::routes(['verify' => true]);
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
-
-// TEMPORARY: layout preview only. Remove when the real role routes exist (Phase 6).
-Route::get('/preview/{role}', function (string $role) {
-    abort_unless(in_array($role, ['reporter', 'staff', 'admin'], true), 404);
-
-    return view('preview.shell', ['role' => $role]);
+// Staff self-registration (guests only). Staff stay "pending" until an admin approves.
+Route::middleware('guest')->group(function () {
+    Route::get('/register/staff', [StaffRegisterController::class, 'showRegistrationForm'])->name('staff.register.form');
+    Route::post('/register/staff', [StaffRegisterController::class, 'register'])->name('staff.register');
 });
+
+// "Waiting for approval" / "Rejected" page. Only "auth": the account middleware sends people here.
+Route::get('/account/status', [AccountStatusController::class, 'show'])
+    ->middleware('auth')
+    ->name('account.status');
+
+// Sends each role to its own dashboard.
+Route::get('/home', [HomeController::class, 'index'])
+    ->middleware(['auth', 'account.usable'])
+    ->name('home');
+
+// ---- Role areas ----------------------------------------------------------
+// Order matters: logged in -> account usable -> right role -> (reporters only) email verified.
+
+Route::middleware(['auth', 'account.usable', 'role:reporter', 'verified'])
+    ->prefix('reporter')->name('reporter.')->group(function () {
+        Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'reporter']))->name('dashboard');
+    });
+
+// Staff are approved by an administrator, so no email verification here.
+Route::middleware(['auth', 'account.usable', 'role:staff'])
+    ->prefix('staff')->name('staff.')->group(function () {
+        Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'staff']))->name('dashboard');
+    });
+
+Route::middleware(['auth', 'account.usable', 'role:admin'])
+    ->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'admin']))->name('dashboard');
+    });

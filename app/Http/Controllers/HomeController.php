@@ -2,27 +2,33 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('auth');
     }
 
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index()
+    /** Sends each role to its own dashboard. */
+    public function index(Request $request): RedirectResponse
     {
-        return view('home');
+        $user = $request->user();
+
+        if ($user->hasRole('admin')) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        if ($user->hasRole('staff')) {
+            return redirect()->route('staff.dashboard');
+        }
+
+        if ($user->hasRole('reporter')) {
+            return redirect()->route('reporter.dashboard');
+        }
+
+        abort(403, 'Your account has no role assigned. Please contact the administrator.');
     }
 }
