@@ -124,7 +124,11 @@
                         </div>
                     </div>
                 @endif
-
+                <div id="similar-box" class="alert alert-warning d-none" role="status">
+                    <div class="fw-bold mb-1"><i class="bi bi-exclamation-triangle me-1"></i>{{ __('Similar reports are already open') }}</div>
+                    <p class="small mb-2">{{ __('Someone may have already reported this. You can still submit yours if it is a different problem.') }}</p>
+                    <ul id="similar-list" class="list-unstyled small mb-0"></ul>
+                </div>
                 <button type="submit" class="btn btn-gradient w-100 w-md-auto px-4">{{ __('Submit report') }}</button>
                 <a href="{{ route('reporter.reports.index') }}" class="btn btn-link">{{ __('Cancel') }}</a>
             </form>
@@ -224,6 +228,85 @@
 
         note.textContent = problems.join(' ');
         sync();
+    });
+})();
+</script>
+<script>
+(function () {
+    const url = @json(route('reporter.reports.similar'));
+    const box = document.getElementById('similar-box');
+    const list = document.getElementById('similar-list');
+    const fields = ['category_id', 'building_id', 'floor_id', 'room_id', 'title', 'description'];
+    let timer = null;
+    let controller = null;
+
+    function params() {
+        const p = new URLSearchParams();
+        fields.forEach(function (id) {
+            const value = document.getElementById(id).value.trim();
+            if (value) { p.set(id, value); }
+        });
+        return p;
+    }
+
+    // Built with textContent, never innerHTML, because titles are typed by users.
+    function render(items) {
+        list.replaceChildren();
+
+        items.forEach(function (item) {
+            const li = document.createElement('li');
+            li.className = 'py-1 border-top';
+
+            const title = document.createElement('div');
+            title.className = 'fw-semibold';
+            if (item.url) {
+                const a = document.createElement('a');
+                a.href = item.url;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                a.textContent = item.title;
+                title.append(a, document.createTextNode(' (your report)'));
+            } else {
+                title.textContent = item.title;
+            }
+
+            const meta = document.createElement('div');
+            meta.className = 'text-muted';
+            meta.textContent = item.tracking_number + ' \u00b7 ' + item.status + ' \u00b7 ' + item.location + ' \u00b7 ' + item.date;
+
+            li.append(title, meta);
+            list.append(li);
+        });
+
+        box.classList.toggle('d-none', items.length === 0);
+    }
+
+    function check() {
+        const p = params();
+        if (!p.get('building_id')) { box.classList.add('d-none'); return; }
+
+        if (controller) { controller.abort(); }
+        controller = new AbortController();
+
+        fetch(url + '?' + p.toString(), {
+            headers: { 'Accept': 'application/json' },
+            credentials: 'same-origin',
+            signal: controller.signal
+        })
+            .then(function (response) { return response.ok ? response.json() : { data: [] }; })
+            .then(function (json) { render(json.data || []); })
+            .catch(function () { /* aborted or offline: the form still works */ });
+    }
+
+    function schedule() {
+        clearTimeout(timer);
+        timer = setTimeout(check, 700);
+    }
+
+    fields.forEach(function (id) {
+        const el = document.getElementById(id);
+        el.addEventListener('input', schedule);
+        el.addEventListener('change', schedule);
     });
 })();
 </script>

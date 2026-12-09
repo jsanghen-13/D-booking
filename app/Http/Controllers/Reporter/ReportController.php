@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Collection as SupportCollection;
 
 class ReportController extends Controller
 {
@@ -160,6 +162,74 @@ class ReportController extends Controller
         return view('reporter.reports.show', ['role' => 'reporter', 'report' => $report]);
     }
 
+        /**
+     * Duplicate detection: open reports that look like the one being written.
+     * Called by the form while the reporter types. It never blocks submission.
+     */
+    public function similar(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
+            'building_id' => ['required', 'integer', Rule::exists('locations', 'id')->where('type', 'building')],
+            'floor_id'    => ['nullable', 'integer', 'exists:locations,id'],
+            'room_id'     => ['nullable', 'integer', 'exists:locations,id'],
+            'title'       => ['nullable', 'string', 'max:150'],
+            'description' => ['nullable', 'string', 'max:5000'],
+        ]);
+
+        // Everything inside the chosen building: the building itself, its floors and rooms.
+        $buildingId = (int) $data['building_id'];
+        $floorIds   = Location::where('parent_id', $buildingId)->pluck('id');
+        $roomIds    = Location::whereIn('parent_id', $floorIds)->pluck('id');
+        $areaIds    = $floorIds->merge($roomIds)->push($buildingId)->all();
+
+        $locationId = $data['room_id'] ?? $data['floor_id'] ?? $buildingId;
+        $text       = trim(($data['title'] ?? '').' '.($data['description'] ?? ''));
+        $hasText    = mb_strlen($text) >= 4;
+        $hasCategory = ! empty($data['category_id']);
+
+        if (! $hasText && ! $hasCategory) {
+            return response()->json(['data' => []]);
+        }
+
+        $reports = Report::query()
+            ->whereNotIn('status', ['resolved', 'closed', 'rejected'])
+            ->whereIn('location_id', $areaIds)
+            ->where(function ($query) use ($hasCategory, $hasText, $data, $locationId, $text) {
+                if ($hasCategory) {
+                    // Same category in exactly the same place.
+                    $query->where(fn ($q) => $q->where('category_id', $data['category_id'])->where('location_id', $locationId));
+                }
+
+                if ($hasText) {
+                    // Similar wording anywhere in the building (uses the fulltext index).
+                    $query->orWhereRaw('MATCH(title, description) AGAINST (? IN NATURAL LANGUAGE MODE)', [$text]);
+                }
+            })
+            ->with('location.parent.parent')
+            ->latest()
+            ->limit(5)
+            ->get();
+
+        $labels = [
+            'submitted' => 'Submitted', 'under_review' => 'Under Review', 'assigned' => 'Assigned',
+            'in_progress' => 'In Progress', 'on_hold' => 'On Hold', 'reopened' => 'Reopened',
+        ];
+        $userId = $request->user()->id;
+
+        return response()->json([
+            'data' => $reports->map(fn (Report $report) => [
+                'tracking_number' => $report->tracking_number,
+                'title'           => $report->title,
+                'status'          => $labels[$report->status] ?? ucfirst(str_replace('_', ' ', $report->status)),
+                'location'        => $report->location->fullName(),
+                'date'            => $report->created_at->format('M j, Y'),
+                'mine'            => $report->reporter_id === $userId,
+                'url'             => $report->reporter_id === $userId ? route('reporter.reports.show', $report) : null,
+            ])->values(),
+        ]);
+    }
+    
     /** Active buildings with their active floors and rooms, for the dependent dropdowns. */
     private function locationTree(): array
     {

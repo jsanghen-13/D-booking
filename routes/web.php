@@ -39,7 +39,9 @@ Route::get('/home', [HomeController::class, 'index'])
 Route::middleware(['auth', 'account.usable', 'role:reporter', 'verified'])
     ->prefix('reporter')->name('reporter.')->group(function () {
         Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'reporter']))->name('dashboard');
-
+        // Duplicate check used by the form (limited so it cannot be hammered)
+        Route::get('reports/similar', [ReportController::class, 'similar'])
+            ->middleware('throttle:30,1')->name('reports.similar');
         // Reports: no edit or delete. A submitted report is a record.
         Route::resource('reports', ReportController::class)->only(['index', 'create', 'store', 'show']);
     });
