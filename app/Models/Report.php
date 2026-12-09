@@ -53,6 +53,35 @@ class Report extends Model
         return $query->whereNotIn('status', self::CLOSED_STATUSES);
     }
 
+    /** Name to show for a person on this report. Anonymous reporters stay hidden from everyone except admins. */
+    public function personLabel(User $person, User $viewer): string
+    {
+        if ($person->id === $viewer->id) {
+            return 'You';
+        }
+
+        if ($this->is_anonymous && $person->id === $this->reporter_id && ! $viewer->hasRole('admin')) {
+            return 'Anonymous reporter';
+        }
+
+        return $person->name;
+    }
+
+    public function latestFeedback(): ?Feedback
+    {
+        return $this->feedback()->latest()->first();
+    }
+
+    /** Resolved or closed, and the reporter has not yet rated this resolution. */
+    public function awaitingFeedback(): bool
+    {
+        if (! in_array($this->status, ['resolved', 'closed'], true) || $this->resolved_at === null) {
+            return false;
+        }
+
+        return ! $this->feedback()->where('created_at', '>=', $this->resolved_at)->exists();
+    }
+    
     public function reporter(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reporter_id');

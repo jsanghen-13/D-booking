@@ -1,34 +1,34 @@
 @php
-    // PLACEHOLDER menus. The "#" links become real routes in Phase 6.
-    // 'count' badges are fake numbers until the features exist.
-        // Real count of staff registrations waiting for approval (admins only).
+    // Real count of staff registrations waiting for approval (admins only).
     $pendingStaff = ($role === 'admin')
         ? \App\Models\User::role('staff')->where('registration_status', 'pending')->count()
         : 0;
+
+    // "#" links are screens that are still being built.
     $menus = [
         'reporter' => [
             ['heading' => null, 'items' => [
-                ['key' => 'dashboard', 'label' => 'Dashboard',  'icon' => 'bi-grid',       'href' => '#'],
+                ['key' => 'dashboard', 'label' => 'Dashboard',  'icon' => 'bi-grid',       'href' => route('reporter.dashboard')],
                 ['key' => 'reports',   'label' => 'My Reports', 'icon' => 'bi-list-check', 'href' => route('reporter.reports.index')],
                 ['key' => 'profile',   'label' => 'Profile',    'icon' => 'bi-person',     'href' => '#'],
             ]],
         ],
         'staff' => [
             ['heading' => null, 'items' => [
-                ['key' => 'dashboard', 'label' => 'Dashboard',  'icon' => 'bi-grid',       'href' => route('reporter.dashboard')],
-                ['key' => 'tasks',     'label' => 'My Tasks',  'icon' => 'bi-clipboard-check', 'href' => '#'],
-                ['key' => 'completed', 'label' => 'Completed', 'icon' => 'bi-check2-circle',   'href' => '#'],
+                ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'bi-grid',            'href' => route('staff.dashboard')],
+                ['key' => 'tasks',     'label' => 'My Tasks',  'icon' => 'bi-clipboard-check', 'href' => route('staff.tasks.index')],
+                ['key' => 'completed', 'label' => 'Completed', 'icon' => 'bi-check2-circle',   'href' => route('staff.tasks.index', ['view' => 'completed'])],
                 ['key' => 'profile',   'label' => 'Profile',   'icon' => 'bi-person',          'href' => '#'],
             ]],
         ],
         'admin' => [
             ['heading' => 'Overview', 'items' => [
-                ['key' => 'dashboard', 'label' => 'Dashboard',  'icon' => 'bi-grid',              'href' => '#'],
+                ['key' => 'dashboard', 'label' => 'Dashboard',  'icon' => 'bi-grid',              'href' => route('admin.dashboard')],
                 ['key' => 'reports',   'label' => 'Reports',    'icon' => 'bi-file-earmark-text', 'href' => route('admin.reports.index')],
                 ['key' => 'map',       'label' => 'Campus Map', 'icon' => 'bi-map',               'href' => '#'],
             ]],
             ['heading' => 'Workflow', 'items' => [
-                ['key' => 'assignments', 'label' => 'Assignments',     'icon' => 'bi-person-lines-fill', 'href' => '#'],
+                ['key' => 'assignments', 'label' => 'Assignments',     'icon' => 'bi-person-lines-fill', 'href' => route('admin.reports.index', ['status' => 'assigned'])],
                 ['key' => 'approvals',   'label' => 'Staff Approvals', 'icon' => 'bi-person-check',      'href' => route('admin.staff-approvals.index'), 'count' => $pendingStaff],
             ]],
             ['heading' => 'Insights', 'items' => [

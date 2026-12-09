@@ -142,6 +142,9 @@
 
         {{-- ---------------- Right: people and actions ---------------- --}}
         <div class="col-12 col-xl-4">
+
+        @include('admin.reports._feedback', ['report' => $report])
+
             <div class="card mb-3">
                 <div class="card-body">
                     <h3 class="h6 fw-bold">Reporter</h3>

@@ -1,16 +1,18 @@
 <?php
 
 use App\Http\Controllers\AccountStatusController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\LocationController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
+use App\Http\Controllers\Admin\StaffApprovalController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\StaffRegisterController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Reporter\ReportController;
+use App\Http\Controllers\Reporter\ReportInteractionController;
+use App\Http\Controllers\Staff\TaskController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\StaffApprovalController;
-use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\LocationController;
-use App\Http\Controllers\Reporter\ReportController;
-use App\Http\Controllers\Admin\ReportController as AdminReportController;
 
 // Guests land on the login page; logged-in users land on their own dashboard.
 Route::redirect('/', '/home');
@@ -45,15 +47,23 @@ Route::middleware(['auth', 'account.usable', 'role:reporter', 'verified'])
         Route::get('reports/similar', [ReportController::class, 'similar'])
             ->middleware('throttle:30,1')->name('reports.similar');
 
-            // Reports: no edit or delete. A submitted report is a record.
+        // Reports: no edit or delete. A submitted report is a record.
         Route::resource('reports', ReportController::class)->only(['index', 'create', 'store', 'show']);
 
+        Route::post('reports/{report}/comments', [ReportInteractionController::class, 'comment'])->name('reports.comments');
+        Route::post('reports/{report}/feedback', [ReportInteractionController::class, 'feedback'])->name('reports.feedback');
     });
 
 // Staff are approved by an administrator, so no email verification here.
 Route::middleware(['auth', 'account.usable', 'role:staff'])
     ->prefix('staff')->name('staff.')->group(function () {
         Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'staff']))->name('dashboard');
+
+        Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
+        Route::get('/tasks/{report}', [TaskController::class, 'show'])->name('tasks.show');
+        Route::post('/tasks/{report}/acknowledge', [TaskController::class, 'acknowledge'])->name('tasks.acknowledge');
+        Route::post('/tasks/{report}/status', [TaskController::class, 'updateStatus'])->name('tasks.status');
+        Route::post('/tasks/{report}/comments', [TaskController::class, 'comment'])->name('tasks.comments');
     });
 
 Route::middleware(['auth', 'account.usable', 'role:admin'])
@@ -69,10 +79,8 @@ Route::middleware(['auth', 'account.usable', 'role:admin'])
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::post('/users/{user}/toggle-active', [UserController::class, 'toggleActive'])->name('users.toggle-active');
 
-        // Categories: no delete (deactivate instead, so old reports keep their category)
+        // Categories and locations: no delete (deactivate instead, so old reports keep them)
         Route::resource('categories', CategoryController::class)->except(['show', 'destroy']);
-
-        // Locations: no delete (deactivate instead, so old reports keep their location)
         Route::resource('locations', LocationController::class)->except(['show', 'destroy']);
 
         // Reports: review, priority, status, assignment, comments (no delete, a report is a record)
