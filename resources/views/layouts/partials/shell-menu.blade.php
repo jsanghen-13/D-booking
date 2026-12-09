@@ -24,7 +24,7 @@
         'admin' => [
             ['heading' => 'Overview', 'items' => [
                 ['key' => 'dashboard', 'label' => 'Dashboard',  'icon' => 'bi-grid',              'href' => '#'],
-                ['key' => 'reports',   'label' => 'Reports',    'icon' => 'bi-file-earmark-text', 'href' => '#'],
+                ['key' => 'reports',   'label' => 'Reports',    'icon' => 'bi-file-earmark-text', 'href' => route('admin.reports.index')],
                 ['key' => 'map',       'label' => 'Campus Map', 'icon' => 'bi-map',               'href' => '#'],
             ]],
             ['heading' => 'Workflow', 'items' => [

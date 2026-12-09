@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Builder;
 
 class Report extends Model
 {
@@ -31,6 +32,25 @@ class Report extends Model
             'resolved_at'  => 'datetime',
             'closed_at'    => 'datetime',
         ];
+    }
+
+    /** Statuses that mean the work is finished. */
+    public const CLOSED_STATUSES = ['resolved', 'closed', 'rejected'];
+
+    public function isOpen(): bool
+    {
+        return ! in_array($this->status, self::CLOSED_STATUSES, true);
+    }
+
+    /** Open and past its SLA deadline. */
+    public function isOverdue(): bool
+    {
+        return $this->isOpen() && $this->due_at !== null && $this->due_at->isPast();
+    }
+
+    public function scopeOpen(Builder $query): Builder
+    {
+        return $query->whereNotIn('status', self::CLOSED_STATUSES);
     }
 
     public function reporter(): BelongsTo

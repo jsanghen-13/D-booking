@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Facades\Auth;
 
 class ActivityLog extends Model
 {
@@ -47,7 +48,7 @@ class ActivityLog extends Model
     public static function record(string $action, ?Model $subject = null, array $properties = []): self
     {
         return static::create([
-            'user_id'      => auth()->id(),
+            'user_id'      => Auth::id(),
             'action'       => $action,
             'subject_type' => $subject ? $subject::class : null,
             'subject_id'   => $subject?->getKey(),

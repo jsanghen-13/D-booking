@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Reporter\ReportController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
 
 // Guests land on the login page; logged-in users land on their own dashboard.
 Route::redirect('/', '/home');
@@ -39,11 +40,14 @@ Route::get('/home', [HomeController::class, 'index'])
 Route::middleware(['auth', 'account.usable', 'role:reporter', 'verified'])
     ->prefix('reporter')->name('reporter.')->group(function () {
         Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'reporter']))->name('dashboard');
+
         // Duplicate check used by the form (limited so it cannot be hammered)
         Route::get('reports/similar', [ReportController::class, 'similar'])
             ->middleware('throttle:30,1')->name('reports.similar');
-        // Reports: no edit or delete. A submitted report is a record.
+
+            // Reports: no edit or delete. A submitted report is a record.
         Route::resource('reports', ReportController::class)->only(['index', 'create', 'store', 'show']);
+
     });
 
 // Staff are approved by an administrator, so no email verification here.
@@ -70,4 +74,11 @@ Route::middleware(['auth', 'account.usable', 'role:admin'])
 
         // Locations: no delete (deactivate instead, so old reports keep their location)
         Route::resource('locations', LocationController::class)->except(['show', 'destroy']);
+
+        // Reports: review, priority, status, assignment, comments (no delete, a report is a record)
+        Route::resource('reports', AdminReportController::class)->only(['index', 'show']);
+        Route::post('/reports/{report}/priority', [AdminReportController::class, 'updatePriority'])->name('reports.priority');
+        Route::post('/reports/{report}/status', [AdminReportController::class, 'updateStatus'])->name('reports.status');
+        Route::post('/reports/{report}/assign', [AdminReportController::class, 'assign'])->name('reports.assign');
+        Route::post('/reports/{report}/comments', [AdminReportController::class, 'comment'])->name('reports.comments');
     });
