@@ -49,7 +49,7 @@ Route::get('/home', [HomeController::class, 'index'])
 
 Route::middleware(['auth', 'account.usable', 'role:reporter', 'verified'])
     ->prefix('reporter')->name('reporter.')->group(function () {
-        Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'reporter']))->name('dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'reporter'])->name('dashboard');
 
         // Duplicate check used by the form (limited so it cannot be hammered)
         Route::get('reports/similar', [ReportController::class, 'similar'])
@@ -65,7 +65,7 @@ Route::middleware(['auth', 'account.usable', 'role:reporter', 'verified'])
 // Staff are approved by an administrator, so no email verification here.
 Route::middleware(['auth', 'account.usable', 'role:staff'])
     ->prefix('staff')->name('staff.')->group(function () {
-        Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'staff']))->name('dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'staff'])->name('dashboard');
 
         Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
         Route::get('/tasks/{report}', [TaskController::class, 'show'])->name('tasks.show');
@@ -76,7 +76,7 @@ Route::middleware(['auth', 'account.usable', 'role:staff'])
 
 Route::middleware(['auth', 'account.usable', 'role:admin'])
     ->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'admin']))->name('dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
 
         Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
