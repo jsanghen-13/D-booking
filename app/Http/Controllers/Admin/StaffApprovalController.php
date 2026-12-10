@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Services\NotificationService;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\User;
@@ -56,6 +57,7 @@ class StaffApprovalController extends Controller
         ])->save();
 
         $this->log($request, 'staff.approved', $user);
+        app(NotificationService::class)->toUsers($user, 'Your staff registration was approved. You can now use staff features.');
 
         return back()->with('status', "{$user->name} was approved.");
     }
@@ -82,6 +84,7 @@ class StaffApprovalController extends Controller
         ])->save();
 
         $this->log($request, 'staff.rejected', $user, ['reason' => $data['rejection_reason']]);
+        app(NotificationService::class)->toUsers($user, 'Your staff registration was not approved.');
 
         return back()->with('status', "{$user->name} was rejected.");
     }

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\AccountStatusController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\LocationController;
@@ -13,6 +15,7 @@ use App\Http\Controllers\Reporter\ReportInteractionController;
 use App\Http\Controllers\Staff\TaskController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
 
 // Guests land on the login page; logged-in users land on their own dashboard.
 Route::redirect('/', '/home');
@@ -90,3 +93,11 @@ Route::middleware(['auth', 'account.usable', 'role:admin'])
         Route::post('/reports/{report}/assign', [AdminReportController::class, 'assign'])->name('reports.assign');
         Route::post('/reports/{report}/comments', [AdminReportController::class, 'comment'])->name('reports.comments');
     });
+
+
+// Notifications: every signed-in, usable account
+Route::middleware(['auth', 'account.usable'])->group(function () {
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/notifications/{id}/open', [NotificationController::class, 'open'])->name('notifications.open');
+    Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+});

@@ -17,6 +17,10 @@ use InvalidArgumentException;
  */
 class ReportStatusService
 {
+    public function __construct(private NotificationService $notifications)
+    {
+    }
+
     public const LABELS = [
         'submitted'    => 'Submitted',
         'under_review' => 'Under Review',
@@ -117,6 +121,7 @@ class ReportStatusService
             ]);
 
             ActivityLog::record('report.assigned', $locked, ['staff_id' => $staff->id, 'staff' => $staff->name]);
+            $this->notifications->toUsers($staff, "You were assigned report {$locked->tracking_number}: {$locked->title}", $locked);
 
             $comment = 'Assigned to '.$staff->name.($note ? ': '.$note : '');
 
@@ -154,8 +159,7 @@ class ReportStatusService
 
         ActivityLog::record('report.status_changed', $report, ['from' => $from, 'to' => $to]);
 
-        // NOTIFICATIONS: the notifications step adds ONE call here, so every
-        // status change notifies the right people from this single place.
+        $this->notifications->statusChanged($report, $from, $to, $user);
 
         return $report;
     }

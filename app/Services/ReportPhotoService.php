@@ -37,6 +37,8 @@ class ReportPhotoService
     {
         $count = 0;
 
+        logger()->info('Staff photo upload', ['stage' => $stage, 'files' => is_array($files) ? count($files) : 0]);
+
         foreach ($files ?? [] as $photo) {
             if (! $photo instanceof UploadedFile) {
                 continue;

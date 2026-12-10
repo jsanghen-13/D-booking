@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Reporter;
 
+use App\Services\NotificationService;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Comment;
@@ -67,7 +68,9 @@ class ReportInteractionController extends Controller
             'report_id' => $report->id, 'rating' => $feedback->rating, 'reopen_requested' => $reopen,
         ]);
 
-        // NOTIFICATIONS (batch B): tell the administrators when a reopen is requested.
+        if ($reopen) {
+            app(NotificationService::class)->toAdmins("Reopen requested for {$report->tracking_number}.", $report);
+        }
 
         return back()->with('status', $reopen
             ? 'Thank you. Your reopen request was sent to the administrator.'

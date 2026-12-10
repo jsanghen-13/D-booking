@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Reporter;
 
+use App\Services\NotificationService;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Category;
@@ -19,6 +20,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection as SupportCollection;
+
 
 class ReportController extends Controller
 {
@@ -147,6 +149,10 @@ class ReportController extends Controller
 
         ActivityLog::record('report.created', $report, ['tracking_number' => $report->tracking_number]);
 
+        $notifications = app(NotificationService::class);
+        $notifications->toUsers($user, "Your report {$report->tracking_number} was submitted.", $report);
+        $notifications->toAdmins("New report {$report->tracking_number}: {$report->title}", $report);
+
         return redirect()
             ->route('reporter.reports.show', $report)
             ->with('status', "Report submitted. Your tracking number is {$report->tracking_number}.");
@@ -229,7 +235,7 @@ class ReportController extends Controller
             ])->values(),
         ]);
     }
-    
+
     /** Active buildings with their active floors and rooms, for the dependent dropdowns. */
     private function locationTree(): array
     {

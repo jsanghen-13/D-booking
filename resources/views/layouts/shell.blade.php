@@ -79,10 +79,10 @@
                         </a>
                     @endif
 
-                    {{-- PLACEHOLDER: the dot is always on until real notifications exist (Phase 6) --}}
-                    <a href="#" class="shell-icon-btn" aria-label="Notifications">
+                    @php $unread = auth()->user()->unreadNotifications()->count(); @endphp
+                    <a href="{{ route('notifications.index') }}" class="shell-icon-btn" aria-label="Notifications ({{ $unread }} unread)">
                         <i class="bi bi-bell"></i>
-                        <span class="shell-dot"></span>
+                        @if ($unread > 0)<span class="shell-dot"></span>@endif
                     </a>
 
                     <div class="dropdown">
