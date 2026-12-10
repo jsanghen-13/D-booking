@@ -10,7 +10,7 @@
             ['heading' => null, 'items' => [
                 ['key' => 'dashboard', 'label' => 'Dashboard',  'icon' => 'bi-grid',       'href' => route('reporter.dashboard')],
                 ['key' => 'reports',   'label' => 'My Reports', 'icon' => 'bi-list-check', 'href' => route('reporter.reports.index')],
-                ['key' => 'profile',   'label' => 'Profile',    'icon' => 'bi-person',     'href' => '#'],
+                ['key' => 'profile',   'label' => 'Profile',    'icon' => 'bi-person',     'href' => route('profile.edit')],
             ]],
         ],
         'staff' => [
@@ -18,7 +18,7 @@
                 ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'bi-grid',            'href' => route('staff.dashboard')],
                 ['key' => 'tasks',     'label' => 'My Tasks',  'icon' => 'bi-clipboard-check', 'href' => route('staff.tasks.index')],
                 ['key' => 'completed', 'label' => 'Completed', 'icon' => 'bi-check2-circle',   'href' => route('staff.tasks.index', ['view' => 'completed'])],
-                ['key' => 'profile',   'label' => 'Profile',   'icon' => 'bi-person',          'href' => '#'],
+                ['key' => 'profile',   'label' => 'Profile',   'icon' => 'bi-person',          'href' => route('profile.edit')],
             ]],
         ],
         'admin' => [
@@ -32,15 +32,15 @@
                 ['key' => 'approvals',   'label' => 'Staff Approvals', 'icon' => 'bi-person-check',      'href' => route('admin.staff-approvals.index'), 'count' => $pendingStaff],
             ]],
             ['heading' => 'Insights', 'items' => [
-                ['key' => 'recurring', 'label' => 'Recurring Issues', 'icon' => 'bi-arrow-repeat', 'href' => '#'],
-                ['key' => 'exports',   'label' => 'Export Reports',   'icon' => 'bi-download',     'href' => '#'],
-                ['key' => 'logs',      'label' => 'Activity Logs',    'icon' => 'bi-journal-text', 'href' => '#'],
+                ['key' => 'recurring', 'label' => 'Recurring Issues', 'icon' => 'bi-arrow-repeat', 'href' => route('admin.recurring.index')],
+                ['key' => 'exports',   'label' => 'Export Reports',   'icon' => 'bi-download',     'href' => route('admin.exports.index')],
+                ['key' => 'logs',      'label' => 'Activity Logs',    'icon' => 'bi-journal-text', 'href' => route('admin.logs.index')],
             ]],
             ['heading' => 'Setup', 'items' => [
                 ['key' => 'users',      'label' => 'Users',      'icon' => 'bi-people',   'href' => route('admin.users.index')],
                 ['key' => 'categories', 'label' => 'Categories', 'icon' => 'bi-tags',     'href' => route('admin.categories.index')],
                 ['key' => 'locations',  'label' => 'Locations',  'icon' => 'bi-geo-alt',  'href' => route('admin.locations.index')],
-                ['key' => 'settings',   'label' => 'Settings',   'icon' => 'bi-gear',     'href' => '#'],
+                ['key' => 'settings',   'label' => 'Settings',   'icon' => 'bi-gear',     'href' => route('admin.settings.edit')],
             ]],
         ],
     ];

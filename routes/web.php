@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\ExportController;
+use App\Http\Controllers\Admin\RecurringIssueController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\AccountStatusController;
@@ -73,6 +78,14 @@ Route::middleware(['auth', 'account.usable', 'role:admin'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', fn () => view('dashboards.home', ['role' => 'admin']))->name('dashboard');
 
+        Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+        Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('logs.index');
+        Route::get('/recurring-issues', [RecurringIssueController::class, 'index'])->name('recurring.index');
+        Route::get('/exports', [ExportController::class, 'index'])->name('exports.index');
+        Route::get('/exports/csv', [ExportController::class, 'csv'])->name('exports.csv');
+        Route::get('/exports/print', [ExportController::class, 'printable'])->name('exports.print');
+
         // Staff registrations: list, approve, reject
         Route::get('/staff-approvals', [StaffApprovalController::class, 'index'])->name('staff-approvals.index');
         Route::post('/staff-approvals/{user}/approve', [StaffApprovalController::class, 'approve'])->name('staff-approvals.approve');
@@ -100,4 +113,7 @@ Route::middleware(['auth', 'account.usable'])->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/{id}/open', [NotificationController::class, 'open'])->name('notifications.open');
     Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
 });
