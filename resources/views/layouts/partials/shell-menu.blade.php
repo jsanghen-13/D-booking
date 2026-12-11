@@ -25,7 +25,7 @@
             ['heading' => 'Overview', 'items' => [
                 ['key' => 'dashboard', 'label' => 'Dashboard',  'icon' => 'bi-grid',              'href' => route('admin.dashboard')],
                 ['key' => 'reports',   'label' => 'Reports',    'icon' => 'bi-file-earmark-text', 'href' => route('admin.reports.index')],
-                ['key' => 'map',       'label' => 'Campus Map', 'icon' => 'bi-map',               'href' => '#'],
+                ['key' => 'map',       'label' => 'Campus Map', 'icon' => 'bi-map',               'href' => route('admin.map.index')],
             ]],
             ['heading' => 'Workflow', 'items' => [
                 ['key' => 'assignments', 'label' => 'Assignments',     'icon' => 'bi-person-lines-fill', 'href' => route('admin.reports.index', ['status' => 'assigned'])],

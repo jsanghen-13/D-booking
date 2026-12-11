@@ -20,6 +20,7 @@ Built with Laravel 13, MySQL, Bootstrap 5 and Blade.
 - Dashboards for each role, recurring-issue statistics, activity log
 - Exports: CSV download and a printable page (Save as PDF from the browser)
 - Responsive layout: sidebar on desktop, slide-in menu on phones
+- Campus map of buildings with open and overdue report counts (OpenStreetMap, needs internet)
 
 ## Requirements
 - PHP 8.3 or newer with the extensions: curl, fileinfo, mbstring, openssl, pdo_mysql, zip, intl, bcmath
@@ -61,6 +62,20 @@ Open http://localhost:8000. Always use `localhost`, because verification links a
 (editable under **Settings**) and the settings. `php artisan cirms:create-admin` asks for the first
 administrator's name, email and password. Administrators cannot register publicly.
 
+## Demo accounts (for reviewers)
+After the installation steps, load ready-made accounts and a sample building with:
+```bash
+php artisan db:seed --class=DemoSeeder
+```
+| Role | Email | Password |
+|---|---|---|
+| Administrator | admin@gmail.com | admin12345 |
+| Maintenance staff | staff@gmail.com | staff12345 |
+| Reporter | reporter@gmail.com | reporter12345 |
+
+These are demo accounts for local testing only. The seeder refuses to run when `APP_ENV=production`.
+You can then skip `php artisan cirms:create-admin` and the manual approval and verification steps.
+
 ## Trying it out
 1. Sign in as the administrator. Add a **Building**, a **Floor** and a **Room** under **Locations**.
 2. Register a reporter at `/register`, and staff at `/register/staff` (linked from the login page).
@@ -76,7 +91,7 @@ administrator's name, email and password. Administrators cannot register publicl
    As the reporter, give feedback.
 
 ## Not yet implemented
-- Campus map visualisation and QR code location identification (planned)
+- QR code location identification (planned)
 - PDF and Excel file exports (CSV and a print-to-PDF page are provided instead)
 - Real-time updates (notifications refresh when a page loads)
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CampusMapController;
 use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\ExportController;
 use App\Http\Controllers\Admin\RecurringIssueController;
@@ -20,6 +21,7 @@ use App\Http\Controllers\Reporter\ReportInteractionController;
 use App\Http\Controllers\Staff\TaskController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
 
 
 // Guests land on the login page; logged-in users land on their own dashboard.
@@ -77,6 +79,7 @@ Route::middleware(['auth', 'account.usable', 'role:staff'])
 Route::middleware(['auth', 'account.usable', 'role:admin'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
+        Route::get('/map', [CampusMapController::class, 'index'])->name('map.index');
 
         Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
