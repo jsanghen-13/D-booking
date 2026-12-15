@@ -20,7 +20,6 @@ Built with Laravel 13, MySQL, Bootstrap 5 and Blade.
 - Dashboards for each role, recurring-issue statistics, activity log
 - Exports: CSV download and a printable page (Save as PDF from the browser)
 - Responsive layout: sidebar on desktop, slide-in menu on phones
-- (Supposed to be the first option for mapping design) Campus map of buildings with open and overdue report counts (OpenStreetMap, needs internet) 
 - Campus map: the SPAMAST campus picture with a pin per building (open and overdue counts). Administrators can place pins and upload an updated map
 
 ## Requirements
@@ -64,7 +63,7 @@ Open http://localhost:8000. Always use `localhost`, because verification links a
 administrator's name, email and password. Administrators cannot register publicly.
 
 ## Demo accounts (for reviewers)
-After the installation steps, load ready-made accounts and a sample building with:
+0. If you did not load the demo data, load the 28 SPAMAST buildings and their map pins: `php artisan db:seed --class=SpamastBuildingsSeeder`
 ```bash
 php artisan db:seed --class=DemoSeeder
 ```
