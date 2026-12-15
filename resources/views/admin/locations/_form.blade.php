@@ -67,7 +67,7 @@
         </div>
         <div class="col-12">
             <div class="form-text">
-                Used by the campus map. Tip: in an online map, right-click the building and copy its coordinates.
+                Optional and no longer used. Buildings are placed on the Campus Map page.
             </div>
         </div>
     </div>

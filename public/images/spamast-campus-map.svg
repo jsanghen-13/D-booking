@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 760" width="100%" role="img" aria-labelledby="map-title map-desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="map-title">SPAMAST Main Campus Map</title>
+  <desc id="map-desc">Southern Philippines Agri-Business and Marine and Aquatic School of Technology campus map with 28 numbered buildings.</desc>
+
+  <style>
+    .water   { fill: #bcdcf0; }
+    .land    { fill: #f3e9dc; stroke: #d9534f; stroke-width: 3; stroke-linejoin: round; }
+    .mangrove{ fill: #5fbf8a; stroke: #3c9a67; stroke-width: 1.5; }
+    .pond    { fill: #2d5fb4; stroke: #1c3f80; stroke-width: 1.5; }
+    .oval    { fill: #a8524a; stroke: #7d3730; stroke-width: 1.5; }
+    .road-bg { fill: none; stroke: #c9cdd2; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+    .road-fg { fill: none; stroke: #5aa86b; stroke-width: 1.8; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+    .bldg rect { fill: #5db6e8; stroke: #1b6aa0; stroke-width: 1.2; transition: fill .15s; }
+    .bldg text { font: 700 10px/1 Arial, Helvetica, sans-serif; fill: #0b2f4a; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .bldg.sm text { font-size: 8px; }
+    .bldg { cursor: pointer; }
+    .bldg:hover rect, .bldg.selected rect { fill: #ffb703; stroke: #b36b00; }
+    .bldg.highlight rect { stroke: #000; stroke-width: 2.2; }
+    .label   { font: 700 13px Arial, Helvetica, sans-serif; fill: #46627a; letter-spacing: 1px; }
+    .road-label { font: italic 11px Arial, Helvetica, sans-serif; fill: #55606b; }
+    .lg-title{ font: 700 15px Arial, Helvetica, sans-serif; fill: #1a2a38; }
+    .lg-item { font: 12px Arial, Helvetica, sans-serif; fill: #1a2a38; }
+    .lg-num  { font: 700 12px Arial, Helvetica, sans-serif; fill: #1b6aa0; }
+    .title   { font: 700 18px Arial, Helvetica, sans-serif; fill: #1a2a38; }
+    .sub     { font: 12px Arial, Helvetica, sans-serif; fill: #46627a; }
+  </style>
+
+  <!-- ============ BACKGROUND (Davao Gulf / water) ============ -->
+  <rect id="water" class="water" x="0" y="0" width="1250" height="760"/>
+
+  <!-- Title -->
+  <text class="title" x="20" y="32">SPAMAST Main Campus</text>
+  <text class="sub" x="20" y="50">Southern Philippines Agri-Business and Marine and Aquatic School of Technology</text>
+
+  <text class="label" x="760" y="150">DAVAO GULF</text>
+  <text class="label" x="200" y="300">POND AREAS</text>
+
+  <!-- ============ CAMPUS BOUNDARY / LAND ============ -->
+  <polygon id="campus-boundary" class="land"
+    points="462,88 525,50 770,330 950,550 950,572 480,737 190,660 180,612 412,545 385,430 600,315"/>
+
+  <!-- Mangrove area -->
+  <polygon id="mangrove-area" class="mangrove"
+    points="186,614 410,547 432,592 505,640 555,692 485,728 190,660"/>
+
+  <!-- Ponds -->
+  <g id="ponds">
+    <rect class="pond" x="432" y="440" width="66" height="110"/>
+    <rect class="pond" x="472" y="555" width="65" height="70"/>
+    <rect class="pond" x="555" y="510" width="190" height="62"/>
+    <rect class="pond" x="404" y="415" width="28" height="12"/>
+    <rect class="pond" x="440" y="405" width="22" height="12"/>
+    <rect class="pond" x="442" y="420" width="20" height="10"/>
+  </g>
+
+  <!-- Oval -->
+  <ellipse id="oval" class="oval" cx="622" cy="425" rx="40" ry="45"/>
+  <text x="622" y="425" font-family="Arial" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">30</text>
+
+  <!-- ============ ROADS ============ -->
+  <g id="roads">
+    <!-- Lacaron-Fishing Village Road (main road) -->
+    <path class="road-bg" d="M510,50 L665,300 L700,392 L930,548"/>
+    <path class="road-fg" d="M510,50 L665,300 L700,392 L930,548"/>
+    <!-- Inner campus ring road -->
+    <path class="road-bg" d="M420,455 L420,625 Q420,672 470,672 L600,672 L740,625 L905,552"/>
+    <path class="road-fg" d="M420,455 L420,625 Q420,672 470,672 L600,672 L740,625 L905,552"/>
+  </g>
+  <text class="road-label" x="535" y="62" transform="rotate(60 535 62)">Lacaron-Fishing Village Road</text>
+  <text class="road-label" x="790" y="505" transform="rotate(36 790 505)">Lacaron-Fishing Village Road</text>
+
+  <!-- ============ BUILDINGS ============ -->
+  <g id="buildings">
+
+    <g id="b-23" class="bldg" data-id="23" data-name="Training Center">
+      <title>23 – Training Center</title>
+      <rect x="490" y="85" width="30" height="35"/>
+      <text x="505" y="103">23</text>
+    </g>
+
+    <g id="b-22" class="bldg" data-id="22" data-name="Women's Dormitory">
+      <title>22 – Women's Dormitory</title>
+      <rect x="533" y="165" width="22" height="35"/>
+      <text x="544" y="183">22</text>
+    </g>
+
+    <g id="b-21" class="bldg sm" data-id="21" data-name="Faculty and Staff Housing">
+      <title>21 – Faculty and Staff Housing</title>
+      <rect x="558" y="203" width="20" height="16"/>
+      <text x="568" y="211">21</text>
+    </g>
+
+    <g id="b-20" class="bldg sm" data-id="20" data-name="Men's Dormitory">
+      <title>20 – Men's Dormitory</title>
+      <rect x="575" y="225" width="18" height="14"/>
+      <text x="584" y="232">20</text>
+    </g>
+
+    <g id="b-19" class="bldg" data-id="19" data-name="School Auditorium">
+      <title>19 – School Auditorium</title>
+      <rect x="592" y="262" width="38" height="45"/>
+      <text x="611" y="285">19</text>
+    </g>
+
+    <g id="b-24" class="bldg sm" data-id="24" data-name="Processing Laboratory">
+      <title>24 – Processing Laboratory</title>
+      <rect x="598" y="335" width="22" height="14"/>
+      <text x="609" y="342">24</text>
+    </g>
+
+    <g id="b-25" class="bldg" data-id="25" data-name="General Education Building">
+      <title>25 – General Education Building</title>
+      <rect x="470" y="380" width="100" height="20"/>
+      <text x="520" y="390">25</text>
+    </g>
+
+    <g id="b-18" class="bldg highlight" data-id="18" data-name="Office of the Student Services">
+      <title>18 – Office of the Student Services</title>
+      <rect x="635" y="355" width="26" height="22"/>
+      <text x="648" y="366">18</text>
+    </g>
+
+    <g id="b-17" class="bldg" data-id="17" data-name="Administration Building">
+      <title>17 – Administration Building</title>
+      <rect x="665" y="405" width="28" height="36"/>
+      <rect x="683" y="425" width="24" height="22"/>
+      <text x="677" y="423">17</text>
+    </g>
+
+    <g id="b-16" class="bldg sm" data-id="16" data-name="Guest House">
+      <title>16 – Guest House</title>
+      <rect x="763" y="389" width="16" height="14"/>
+      <text x="771" y="396">16</text>
+    </g>
+
+    <g id="b-15" class="bldg sm" data-id="15" data-name="Business Center">
+      <title>15 – Business Center</title>
+      <rect x="797" y="435" width="18" height="12"/>
+      <text x="806" y="441">15</text>
+    </g>
+
+    <g id="b-14" class="bldg" data-id="14" data-name="Sports Facilities Building">
+      <title>14 – Sports Facilities Building</title>
+      <rect x="822" y="425" width="36" height="32"/>
+      <text x="840" y="441">14</text>
+    </g>
+
+    <g id="b-13" class="bldg sm" data-id="13" data-name="Old Hatchery">
+      <title>13 – Old Hatchery</title>
+      <rect x="862" y="463" width="16" height="12"/>
+      <rect x="862" y="482" width="16" height="12"/>
+      <text x="870" y="469">13</text>
+      <text x="870" y="488">13</text>
+    </g>
+
+    <g id="b-26" class="bldg" data-id="26" data-name="Academic Building D">
+      <title>26 – Academic Building D</title>
+      <rect x="500" y="430" width="40" height="40"/>
+      <text x="520" y="450">26</text>
+    </g>
+
+    <g id="b-27" class="bldg" data-id="27" data-name="Marcos-type Classroom">
+      <title>27 – Marcos-type Classroom</title>
+      <rect x="510" y="487" width="26" height="26"/>
+      <text x="523" y="500">27</text>
+    </g>
+
+    <g id="b-28" class="bldg" data-id="28" data-name="Academic Building C">
+      <title>28 – Academic Building C</title>
+      <rect x="575" y="483" width="70" height="22"/>
+      <text x="610" y="494">28</text>
+    </g>
+
+    <g id="b-4" class="bldg" data-id="4" data-name="CAMERMS Building">
+      <title>4 – CAMERMS Building</title>
+      <rect x="757" y="485" width="26" height="26"/>
+      <text x="770" y="498">4</text>
+    </g>
+
+    <g id="b-1" class="bldg" data-id="1" data-name="Academic Building A and B">
+      <title>1 – Academic Building A and B</title>
+      <rect x="832" y="520" width="30" height="30"/>
+      <text x="847" y="535">1</text>
+    </g>
+
+    <g id="b-2" class="bldg sm" data-id="2" data-name="Physics and General Science Lab">
+      <title>2 – Physics and General Science Lab</title>
+      <rect x="790" y="522" width="18" height="16"/>
+      <text x="799" y="530">2</text>
+    </g>
+
+    <g id="b-3" class="bldg sm" data-id="3" data-name="General Chem Lab">
+      <title>3 – General Chem Lab</title>
+      <rect x="811" y="522" width="19" height="16"/>
+      <text x="820" y="530">3</text>
+    </g>
+
+    <g id="b-5" class="bldg" data-id="5" data-name="School Canteen">
+      <title>5 – School Canteen</title>
+      <rect x="765" y="543" width="40" height="14"/>
+      <text x="785" y="550">5</text>
+    </g>
+
+    <g id="b-6" class="bldg sm" data-id="6" data-name="DOST Building">
+      <title>6 – DOST Building</title>
+      <rect x="728" y="574" width="20" height="12"/>
+      <text x="738" y="580">6</text>
+    </g>
+
+    <g id="b-7" class="bldg sm" data-id="7" data-name="School Library">
+      <title>7 – School Library</title>
+      <rect x="698" y="581" width="20" height="12"/>
+      <text x="708" y="587">7</text>
+    </g>
+
+    <g id="b-8" class="bldg sm" data-id="8" data-name="School Library – Extension">
+      <title>8 – School Library – Extension</title>
+      <rect x="678" y="600" width="18" height="14"/>
+      <text x="687" y="607">8</text>
+    </g>
+
+    <g id="b-9" class="bldg sm" data-id="9" data-name="RIDE and General Science Bldg.">
+      <title>9 – RIDE and General Science Bldg.</title>
+      <rect x="650" y="602" width="22" height="14"/>
+      <text x="661" y="609">9</text>
+    </g>
+
+    <g id="b-10" class="bldg sm" data-id="10" data-name="Supply Office">
+      <title>10 – Supply Office</title>
+      <rect x="635" y="620" width="20" height="12"/>
+      <text x="645" y="626">10</text>
+    </g>
+
+    <g id="b-11" class="bldg sm" data-id="11" data-name="Motorpool">
+      <title>11 – Motorpool</title>
+      <rect x="608" y="624" width="20" height="14"/>
+      <text x="618" y="631">11</text>
+    </g>
+
+    <g id="b-12" class="bldg sm" data-id="12" data-name="Parking Area">
+      <title>12 – Parking Area</title>
+      <rect x="615" y="644" width="28" height="14"/>
+      <text x="629" y="651">12</text>
+    </g>
+
+  </g>
+
+  <!-- ============ NORTH ARROW ============ -->
+  <g id="north-arrow" transform="translate(900,80)">
+    <polygon points="0,-22 8,10 0,4 -8,10" fill="#1a2a38"/>
+    <text x="0" y="28" font-family="Arial" font-size="13" font-weight="700" text-anchor="middle" fill="#1a2a38">N</text>
+  </g>
+
+  <!-- ============ LEGEND ============ -->
+  <g id="legend" transform="translate(975,60)">
+    <rect x="-12" y="-24" width="280" height="660" rx="8" fill="#ffffff" stroke="#c9d6e2"/>
+    <text class="lg-title" x="0" y="0">LEGEND</text>
+
+    <rect x="0" y="12" width="22" height="12" fill="#f3e9dc" stroke="#d9534f" stroke-width="2"/>
+    <text class="lg-item" x="30" y="22">SPAMAST Main Campus Boundary</text>
+
+    <rect x="0" y="32" width="22" height="12" fill="#5db6e8" stroke="#1b6aa0"/>
+    <text class="lg-item" x="30" y="42" font-weight="700">BUILDINGS</text>
+
+    <g transform="translate(0,62)">
+      <text class="lg-item" x="0"  y="0"><tspan class="lg-num">1.</tspan> Academic Building A and B</text>
+      <text class="lg-item" x="0"  y="16"><tspan class="lg-num">2.</tspan> Physics and General Science Lab</text>
+      <text class="lg-item" x="0"  y="32"><tspan class="lg-num">3.</tspan> General Chem Lab</text>
+      <text class="lg-item" x="0"  y="48"><tspan class="lg-num">4.</tspan> CAMERMS Building</text>
+      <text class="lg-item" x="0"  y="64"><tspan class="lg-num">5.</tspan> School Canteen</text>
+      <text class="lg-item" x="0"  y="80"><tspan class="lg-num">6.</tspan> DOST Building</text>
+      <text class="lg-item" x="0"  y="96"><tspan class="lg-num">7.</tspan> School Library</text>
+      <text class="lg-item" x="0"  y="112"><tspan class="lg-num">8.</tspan> School Library – Extension</text>
+      <text class="lg-item" x="0"  y="128"><tspan class="lg-num">9.</tspan> RIDE and General Science Bldg.</text>
+      <text class="lg-item" x="0"  y="144"><tspan class="lg-num">10.</tspan> Supply Office</text>
+      <text class="lg-item" x="0"  y="160"><tspan class="lg-num">11.</tspan> Motorpool</text>
+      <text class="lg-item" x="0"  y="176"><tspan class="lg-num">12.</tspan> Parking Area</text>
+      <text class="lg-item" x="0"  y="192"><tspan class="lg-num">13.</tspan> Old Hatchery</text>
+      <text class="lg-item" x="0"  y="208"><tspan class="lg-num">14.</tspan> Sports Facilities Building</text>
+      <text class="lg-item" x="0"  y="224"><tspan class="lg-num">15.</tspan> Business Center</text>
+      <text class="lg-item" x="0"  y="240"><tspan class="lg-num">16.</tspan> Guest House</text>
+      <text class="lg-item" x="0"  y="256"><tspan class="lg-num">17.</tspan> Administration Bldg</text>
+      <text class="lg-item" x="0"  y="272"><tspan class="lg-num">18.</tspan> Office of the Student Services</text>
+      <text class="lg-item" x="0"  y="288"><tspan class="lg-num">19.</tspan> School Auditorium</text>
+      <text class="lg-item" x="0"  y="304"><tspan class="lg-num">20.</tspan> Men's Dormitory</text>
+      <text class="lg-item" x="0"  y="320"><tspan class="lg-num">21.</tspan> Faculty and Staff Housing</text>
+      <text class="lg-item" x="0"  y="336"><tspan class="lg-num">22.</tspan> Women's Dormitory</text>
+      <text class="lg-item" x="0"  y="352"><tspan class="lg-num">23.</tspan> Training Center</text>
+      <text class="lg-item" x="0"  y="368"><tspan class="lg-num">24.</tspan> Processing Laboratory</text>
+      <text class="lg-item" x="0"  y="384"><tspan class="lg-num">25.</tspan> General Education Building</text>
+      <text class="lg-item" x="0"  y="400"><tspan class="lg-num">26.</tspan> Academic Building D</text>
+      <text class="lg-item" x="0"  y="416"><tspan class="lg-num">27.</tspan> Marcos-type Classroom</text>
+      <text class="lg-item" x="0"  y="432"><tspan class="lg-num">28.</tspan> Academic Building C</text>
+    </g>
+
+    <g transform="translate(0,512)">
+      <rect x="0" y="0" width="22" height="12" fill="#a8524a" stroke="#7d3730"/>
+      <text class="lg-item" x="30" y="10">30. Oval</text>
+      <rect x="0" y="20" width="22" height="12" fill="#5fbf8a" stroke="#3c9a67"/>
+      <text class="lg-item" x="30" y="30">Mangrove Area</text>
+      <rect x="0" y="40" width="22" height="12" fill="#2d5fb4" stroke="#1c3f80"/>
+      <text class="lg-item" x="30" y="50">Pond Area</text>
+      <line x1="0" y1="66" x2="22" y2="66" stroke="#5aa86b" stroke-width="2" stroke-dasharray="6 4"/>
+      <text class="lg-item" x="30" y="70">Road Networks</text>
+      <rect x="0" y="80" width="22" height="12" fill="#bcdcf0" stroke="#8fb8d4"/>
+      <text class="lg-item" x="30" y="90">Coastline / Water</text>
+    </g>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxOWU5YzFkZS1iOTkyLTRlNGEtYmYyMi04MDc0ZDBjODI0NTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPoa2qxK9opQhGMT/R3v9ecAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3ZmVmNDU2ZC03MDYwLTRjZDMtYjk0Mi1lODM2ODU1ZjZmNGVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNokkuItSWc+uAdrYb7w2cB/QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggy7f4HKeYWJgFsD1xhTewrgAQKOQVPlkb1FSz30O/it6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMHkcge+6hQvcWM1GK1eJywAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJ8fslPzUlXRGpaqL1baPfXfclnmyMayJ7n/6Evs994LZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTvBZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE5ZTljMWRlLWI5OTItNGU0YS1iZjIyLTgwNzRkMGM4MjQ1OC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQyNmNmOGI4LWIyODYtNDdjYy05MGJmLTE0ODM3MGMzN2I1NXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDLt/gcp5hYmAWwPXGFN7CuABAo5BU+WRvUVLPfQ7+K3qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggxRC8sEbef6KdX/6Qf5gfGuhn0/fidLd2SBhSLjzgr4+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggSO22S5/lpSqCqIkcXt85uwrWpr9fg4xgeD9ZnK87WNV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQC3ZENavhH4gXaXEeGeMOO64awTmCO0He8g5E0vp19OVyVhPfgqVT9hWNYBZ/OBif1ogFJhvRWC3iQqO+oOMemA=</c2pa:manifest></metadata></svg>

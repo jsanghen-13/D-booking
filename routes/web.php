@@ -80,6 +80,9 @@ Route::middleware(['auth', 'account.usable', 'role:admin'])
     ->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
         Route::get('/map', [CampusMapController::class, 'index'])->name('map.index');
+        Route::post('/map/place', [CampusMapController::class, 'place'])->name('map.place');
+        Route::post('/map/upload', [CampusMapController::class, 'upload'])->name('map.upload');
+        Route::post('/map/reset', [CampusMapController::class, 'reset'])->name('map.reset');
 
         Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');

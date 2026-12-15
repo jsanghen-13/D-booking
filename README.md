@@ -20,7 +20,8 @@ Built with Laravel 13, MySQL, Bootstrap 5 and Blade.
 - Dashboards for each role, recurring-issue statistics, activity log
 - Exports: CSV download and a printable page (Save as PDF from the browser)
 - Responsive layout: sidebar on desktop, slide-in menu on phones
-- Campus map of buildings with open and overdue report counts (OpenStreetMap, needs internet)
+- (Supposed to be the first option for mapping design) Campus map of buildings with open and overdue report counts (OpenStreetMap, needs internet) 
+- Campus map: the SPAMAST campus picture with a pin per building (open and overdue counts). Administrators can place pins and upload an updated map
 
 ## Requirements
 - PHP 8.3 or newer with the extensions: curl, fileinfo, mbstring, openssl, pdo_mysql, zip, intl, bcmath
@@ -77,6 +78,7 @@ These are demo accounts for local testing only. The seeder refuses to run when `
 You can then skip `php artisan cirms:create-admin` and the manual approval and verification steps.
 
 ## Trying it out
+0. Load the 28 SPAMAST buildings and their map pins: `php artisan db:seed --class=SpamastBuildingsSeeder`
 1. Sign in as the administrator. Add a **Building**, a **Floor** and a **Room** under **Locations**.
 2. Register a reporter at `/register`, and staff at `/register/staff` (linked from the login page).
 3. Approve the staff account under **Staff Approvals**.
