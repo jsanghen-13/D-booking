@@ -1,103 +1,90 @@
-# CIRMS: Campus Issue Reporter and Management System
+﻿# D-Booking: Band Booking
 
-A web application for reporting, tracking and resolving campus issues.
-Built with Laravel 13, MySQL, Bootstrap 5 and Blade.
-
-## Roles
-| Role | What they do |
-|---|---|
-| **Reporter** | Registers (email verification), submits reports with photos, tracks status, comments, gives feedback and can request a reopen |
-| **Maintenance staff** | Registers and waits for admin approval, then works assigned tasks: acknowledge, update status, add notes and photos, resolve |
-| **Administrator** | Approves staff, manages users, categories and locations, reviews and assigns reports, sets SLA hours, views logs, recurring issues and exports |
+A website for viewing the D-MILLENNIALS band, sending event booking requests, checking booking status, and managing requests as an administrator. Built with Laravel 13, PHP, Blade, and Vite.
 
 ## Features
-- Role-based access, staff approval, account activation and deactivation
-- Report form with building / floor / room dropdowns and camera or gallery photo upload
-- Tracking numbers, full status history, SLA deadlines and overdue detection
-- Duplicate report detection (warns, never blocks)
-- Optional anonymous reporting (admin switch; admins can always see the identity)
-- In-app notifications, comments (with internal notes) and reporter feedback
-- Dashboards for each role, recurring-issue statistics, activity log
-- Exports: CSV download and a printable page (Save as PDF from the browser)
-- Responsive layout: sidebar on desktop, slide-in menu on phones
-- Campus map: the SPAMAST campus picture with a pin per building (open and overdue counts). Administrators can place pins and upload an updated map
+
+- Public band profile with photos, event options, starting price, and booking form
+- Booking requests with event date, venue, guest count, contact details, and offer notes
+- Booking status lookup by email
+- Signed confirmation links for viewing a booking; signed receipt links appear after confirmation
+- Admin login and a booking desk for confirming or declining requests
+- SQLite configured by default for local development
 
 ## Requirements
-- PHP 8.3 or newer with the extensions: curl, fileinfo, mbstring, openssl, pdo_mysql, zip, intl, bcmath
+
+- PHP 8.3 or newer with the extensions required by Laravel, including pdo_sqlite
 - Composer 2
-- MySQL 8
 - Node.js 20 or newer with npm
 
 ## Installation
-```bash
-git clone https://github.com/Illumi-zold/CIRMS.git
-cd CIRMS
+
+Clone the repository and install the dependencies:
+
+~~~bash
+git clone https://github.com/jsanghen-13/D_booking.git
+cd D_booking
 composer install
 npm install
 npm run build
-copy .env.example .env        # on macOS / Linux: cp .env.example .env
+~~~
+
+Create the local environment file and SQLite database:
+
+~~~powershell
+Copy-Item .env.example .env
+New-Item -ItemType File -Force database/database.sqlite
+~~~
+
+Generate the application key, run migrations and seed the band profile:
+
+~~~bash
 php artisan key:generate
-```
+php artisan migrate --seed
+~~~
 
-Create the database and a user (MySQL):
-```sql
-CREATE DATABASE cirms_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'cirms_user'@'localhost' IDENTIFIED BY '';
-GRANT ALL PRIVILEGES ON cirms_db.* TO 'cirms_user'@'localhost';
-FLUSH PRIVILEGES;
-```
-If you use a different user or password, change `DB_USERNAME` and `DB_PASSWORD` in `.env`.
+Create the administrator account:
 
-Then:
-```bash
-php artisan migrate
-php artisan db:seed
-php artisan storage:link
+~~~bash
 php artisan cirms:create-admin
+~~~
+
+The command asks for the administrator name, login name, and password. Public registration is disabled.
+
+## Run locally
+
+Start the Laravel server:
+
+~~~bash
 php artisan serve
-```
-Open http://localhost:8000. Always use `localhost`, because verification links are signed for `APP_URL`.
+~~~
 
-`php artisan db:seed` creates the three roles, the default categories, placeholder SLA hours
-(editable under **Settings**) and the settings. `php artisan cirms:create-admin` asks for the first
-administrator's name, email and password. Administrators cannot register publicly.
+Open <http://localhost:8000>. For frontend development with live asset updates, run this in a second terminal:
 
-## Demo accounts (for reviewers)
-0. If you did not load the demo data, load the 28 SPAMAST buildings and their map pins: `php artisan db:seed --class=SpamastBuildingsSeeder`
-```bash
-php artisan db:seed --class=DemoSeeder
-```
-| Role | Email | Password |
-|---|---|---|
-| Administrator | admin@gmail.com | admin12345 |
-| Maintenance staff | staff@gmail.com | staff12345 |
-| Reporter | reporter@gmail.com | reporter12345 |
+~~~bash
+npm run dev
+~~~
 
-These are demo accounts for local testing only. The seeder refuses to run when `APP_ENV=production`.
-You can then skip `php artisan cirms:create-admin` and the manual approval and verification steps.
+## Using the site
 
-## Trying it out
-0. Load the 28 SPAMAST buildings and their map pins: `php artisan db:seed --class=SpamastBuildingsSeeder`
-1. Sign in as the administrator. Add a **Building**, a **Floor** and a **Room** under **Locations**.
-2. Register a reporter at `/register`, and staff at `/register/staff` (linked from the login page).
-3. Approve the staff account under **Staff Approvals**.
-4. **Email:** the application uses `MAIL_MAILER=log`, so verification emails are written to
-   `storage/logs/laravel.log` and not sent. To verify a reporter during testing, open the link from the log
-   (replace `=3D` with `=`), or run:
-   ```sql
-   UPDATE users SET email_verified_at = NOW() WHERE email = 'reporter@example.com';
-   ```
-   For real email, set the `MAIL_*` values in `.env` to a real SMTP account.
-5. As the reporter, submit a report. As the admin, assign it. As staff, work and resolve it.
-   As the reporter, give feedback.
+- Visitors can browse the band profile and submit a booking request from the home page.
+- Visitors can open **Booking status** and enter the email used for their booking.
+- Administrators can sign in at /login and manage requests at /manage/bookings.
+- Administrators can confirm or decline a request. Confirmed requests have a receipt link on their signed booking page.
 
-## Not yet implemented
-- QR code location identification (planned)
-- PDF and Excel file exports (CSV and a print-to-PDF page are provided instead)
-- Real-time updates (notifications refresh when a page loads)
+## Booking options
+
+The booking form offers full band, local full band, bar set, and acoustic set options. Customers can include a proposed budget or other offer details with their request. Final arrangements are handled by the band.
+
+## Environment and data
+
+The default .env.example uses SQLite at database/database.sqlite, file-based sessions and cache, and the log mailer. The SQLite database is local and should not be committed. .env contains local settings and must remain private.
+
+For email delivery outside local development, configure the MAIL_* values in .env. Until then, Laravel writes mail messages to storage/logs/laravel.log.
 
 ## Security notes
-- Passwords are hashed, forms are CSRF-protected and input is validated
-- Role and ownership checks on every protected route; other users' reports return 404
-- Photos are checked for type and size, and stored outside the database
-- Approval fields and roles cannot be set from any form
+
+- Booking submissions are validated and protected by Laravel's CSRF middleware.
+- Status searches are rate-limited.
+- Customer booking pages and receipts use temporary signed URLs.
+- The booking management routes require an active administrator account.
