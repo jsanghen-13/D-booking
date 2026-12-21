@@ -26,7 +26,7 @@ class CreateAdminUser extends Command
             [
                 'name' => ['required', 'string', 'max:255'],
                 'email' => ['required', 'string', 'max:255'],
-                'password' => ['required', 'confirmed', Password::min(5)],
+                'password' => ['required', 'confirmed', Password::min(8)],
             ]
         );
 
