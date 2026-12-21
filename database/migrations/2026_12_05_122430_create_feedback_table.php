@@ -26,8 +26,9 @@ return new class extends Migration
             $table->index('report_id');
         });
 
-        // The database itself rejects any rating outside 1 to 5.
-        DB::statement('ALTER TABLE feedback ADD CONSTRAINT feedback_rating_between_1_and_5 CHECK (rating BETWEEN 1 AND 5)');
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('ALTER TABLE feedback ADD CONSTRAINT feedback_rating_between_1_and_5 CHECK (rating BETWEEN 1 AND 5)');
+        }
     }
 
     public function down(): void

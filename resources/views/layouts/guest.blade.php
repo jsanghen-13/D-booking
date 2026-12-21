@@ -16,7 +16,7 @@
     <main class="auth-wrapper">
         <header class="auth-brand">
             <h1 class="auth-title">{{ config('app.name', 'CIRMS') }}</h1>
-            <p class="auth-tagline">Campus Issue Reporter and Management System</p>
+            <p class="auth-tagline">D_Booking administrator sign in</p>
         </header>
 
         <div class="auth-card">

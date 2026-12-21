@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -54,7 +55,9 @@ return new class extends Migration
             $table->index(['category_id', 'location_id']);
 
             // Lets MySQL search report text for similar wording (duplicate detection).
-            $table->fullText(['title', 'description']);
+            if (DB::getDriverName() === 'mysql') {
+                $table->fullText(['title', 'description']);
+            }
         });
     }
 

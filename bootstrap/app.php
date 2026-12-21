@@ -18,14 +18,14 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Short names used in routes, e.g. ->middleware(['auth', 'account.usable', 'role:admin'])
         $middleware->alias([
-            'role'               => RoleMiddleware::class,
-            'permission'         => PermissionMiddleware::class,
+            'role' => RoleMiddleware::class,
+            'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,
-            'account.usable'     => EnsureAccountIsUsable::class,
+            'account.usable' => EnsureAccountIsUsable::class,
         ]);
 
         // Logged-in users who open /login or /register are sent here (the role redirect).
-        $middleware->redirectUsersTo('/home');
+        $middleware->redirectUsersTo('/manage/bookings');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
